@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AURA CAM</string>
+
+    <string name="nav_camera">دوربین</string>
+    <string name="nav_patrol">گشت</string>
+    <string name="nav_setup">اتصال</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="cancel">انصراف</string>
+    <string name="save">ذخیره</string>
+    <string name="delete">حذف</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="use">انتخاب</string>
+    <string name="minutes_short">%1$d دقیقه</string>
+
+    <string name="cam_not_connected">دوربینی متصل نیست</string>
+    <string name="cam_go_setup">اتصال به دوربین</string>
+    <string name="status_online">آنلاین</string>
+    <string name="stream_failed">پخش تصویر ممکن نشد</string>
+    <string name="quality">کیفیت تصویر</string>
+    <string name="ptz_title">چرخش / بالا و پایین / زوم</string>
+    <string name="ptz_unavailable">این دوربین کنترل موتور (PTZ) ندارد.</string>
+    <string name="zoom">زوم</string>
+    <string name="home_position">خانه</string>
+    <string name="save_position">ذخیرهٔ موقعیت</string>
+    <string name="preset_name">نام موقعیت</string>
+    <string name="presets_title">موقعیت‌های ذخیره‌شده</string>
+    <string name="presets_empty">هنوز موقعیتی ذخیره نشده. دوربین را جهت دهید و «ذخیرهٔ موقعیت» را بزنید. موقعیت‌ها روی خود دوربین ذخیره می‌شوند.</string>
+    <string name="preset_delete_title">موقعیت حذف شود؟</string>
+    <string name="preset_delete_text">«%1$s» از دوربین حذف می‌شود.</string>
+    <string name="motion_title">هشدار حرکت</string>
+    <string name="motion_hint">با روشن کردن، حرکت‌هایی که دوربین تشخیص می‌دهد تا وقتی برنامه باز است ثبت می‌شود.</string>
+    <string name="motion_waiting">در انتظار حرکت…</string>
+    <string name="motion_unsupported">این دوربین رویداد ارسال نمی‌کند.</string>
+    <string name="motion_at">حرکت در ساعت %1$s</string>
+    <string name="motion_clear">پاک کردن فهرست</string>
+
+    <string name="patrol_title">گشت</string>
+    <string name="patrol_intro">دوربین موقعیت‌های انتخاب‌شده را یکی‌یکی می‌بیند و در هر کدام به اندازهٔ زمان انتخابی می‌ماند.</string>
+    <string name="patrol_dwell">مدت توقف در هر موقعیت</string>
+    <string name="patrol_stops">موقعیت‌های گشت</string>
+    <string name="patrol_no_presets">ابتدا در بخش دوربین چند موقعیت ذخیره کنید.</string>
+    <string name="patrol_start">شروع گشت</string>
+    <string name="patrol_stop">توقف گشت</string>
+    <string name="patrol_now_at">گشت فعال است — اکنون در: %1$s</string>
+    <string name="patrol_failing">دوربین پاسخ نمی‌دهد — در حال تلاش دوباره…</string>
+    <string name="patrol_gave_up">گشت متوقف شد: دوربین مدت زیادی در دسترس نبود.</string>
+    <string name="patrol_battery_note">گشت در پس‌زمینه و با یک اعلان ادامه می‌یابد و گوشی را بیدار نگه می‌دارد که باتری مصرف می‌کند. برای گشت‌های طولانی گوشی را به شارژ بزنید.</string>
+    <string name="patrol_channel">گشت</string>
+    <string name="patrol_notification_title">گشت AURA CAM در حال اجراست</string>
+    <string name="patrol_notification_text">دوربین بین موقعیت‌های ذخیره‌شده حرکت می‌کند</string>
+
+    <string name="setup_title">اتصال به دوربین</string>
+    <string name="discover_title">پیدا کردن دوربین</string>
+    <string name="discover_hint">شبکهٔ وای‌فای شما را برای دوربین‌های ONVIF جست‌وجو می‌کند. گوشی باید به همان شبکهٔ دوربین وصل باشد.</string>
+    <string name="discover_button">جست‌وجوی شبکه</string>
+    <string name="discovering">در حال جست‌وجو…</string>
+    <string name="discover_none">دوربینی پاسخ نداد. می‌توانید آدرس را پایین‌تر دستی وارد کنید.</string>
+    <string name="connect_title">ورود به دوربین</string>
+    <string name="host_label">آدرس دوربین</string>
+    <string name="host_hint">مثلاً 192.168.1.50 — پورت اختیاری است</string>
+    <string name="username">نام کاربری ONVIF</string>
+    <string name="password">رمز عبور ONVIF</string>
+    <string name="remember_password">ذخیرهٔ رمز عبور</string>
+    <string name="remember_hint">فقط روی همین گوشی و به‌صورت رمزگذاری‌شده نگه داشته می‌شود</string>
+    <string name="connect">اتصال</string>
+    <string name="connecting">در حال اتصال…</string>
+    <string name="private_only_note">برای امنیت فقط آدرس‌های خصوصی پذیرفته می‌شود (192.168.x.x، 10.x.x.x، 172.16 تا 31.x.x و آدرس‌های VPN مثل Tailscale از 100.64 تا 127.x.x). برای دیدن دوربین از بیرون از خانه، با VPN به شبکهٔ خانه وصل شوید.</string>
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="language">زبان</string>
+    <string name="language_fa">فارسی</string>
+    <string name="language_en">English</string>
+    <string name="privacy_title">حریم خصوصی</string>
+    <string name="privacy_text">برنامه فقط با دوربین شما ارتباط می‌گیرد. هیچ داده‌ای به جای دیگر ارسال نمی‌شود و ابزار آمارگیری ندارد.</string>
+    <string name="forget_credentials">حذف رمز عبور ذخیره‌شده</string>
+    <string name="connection_title">اتصال فعلی</string>
+    <string name="disconnect">قطع اتصال</string>
+    <string name="about_title">دربارهٔ برنامه</string>
+    <string name="about_text">AURA CAM نسخهٔ %1$s\nکنترل دوربین ONVIF: نمایش زنده، چرخش/بالا و پایین/زوم، موقعیت‌های ذخیره‌شده، هشدار حرکت و گشت.</string>
+
+    <string name="msg_connected">به %1$s وصل شد</string>
+    <string name="msg_preset_saved">موقعیت «%1$s» ذخیره شد</string>
+    <string name="msg_credentials_forgotten">رمز عبور ذخیره‌شده حذف شد</string>
+    <string name="err_host_required">ابتدا آدرس دوربین را وارد کنید.</string>
+    <string name="err_credentials_required">نام کاربری و رمز ONVIF دوربین را وارد کنید.</string>
+    <string name="err_invalid_address">آدرس درست به نظر نمی‌رسد. مثلاً 192.168.1.50 یا 192.168.1.50:8899 را وارد کنید.</string>
+    <string name="err_public_address">برای امنیت فقط آدرس‌های شبکهٔ خصوصی مجاز است.</string>
+    <string name="err_auth">دوربین نام کاربری یا رمز را نپذیرفت. از حساب ONVIF که در برنامه یا صفحهٔ وب خود دوربین ساخته‌اید استفاده کنید.</string>
+    <string name="err_network">اتصال به دوربین برقرار نشد (%1$s). مطمئن شوید گوشی و دوربین در یک شبکه‌اند.</string>
+    <string name="err_unsupported">دوربین از این قابلیت پشتیبانی نمی‌کند.</string>
+    <string name="err_not_connected">به دوربینی وصل نیستید.</string>
+    <string name="err_no_profile">دوربین هیچ تصویری ارائه نکرد.</string>
+    <string name="err_protocol">پاسخ غیرمنتظره از دوربین: %1$s</string>
+    <string name="err_patrol_need_presets">حداقل یک موقعیت ذخیره‌شده برای گشت انتخاب کنید.</string>
+</resources>

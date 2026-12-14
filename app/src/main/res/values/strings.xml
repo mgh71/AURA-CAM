@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AURA CAM</string>
+
+    <!-- Navigation -->
+    <string name="nav_camera">Camera</string>
+    <string name="nav_patrol">Patrol</string>
+    <string name="nav_setup">Connect</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="retry">Retry</string>
+    <string name="use">Use</string>
+    <string name="minutes_short">%1$d min</string>
+
+    <!-- Camera -->
+    <string name="cam_not_connected">No camera connected</string>
+    <string name="cam_go_setup">Connect a camera</string>
+    <string name="status_online">Online</string>
+    <string name="stream_failed">Could not play the video stream</string>
+    <string name="quality">Stream quality</string>
+    <string name="ptz_title">Pan / Tilt / Zoom</string>
+    <string name="ptz_unavailable">This camera does not offer motor control (PTZ).</string>
+    <string name="zoom">Zoom</string>
+    <string name="home_position">Home</string>
+    <string name="save_position">Save position</string>
+    <string name="preset_name">Position name</string>
+    <string name="presets_title">Saved positions</string>
+    <string name="presets_empty">No saved positions yet. Aim the camera and tap “Save position”. Positions are stored on the camera itself.</string>
+    <string name="preset_delete_title">Delete position?</string>
+    <string name="preset_delete_text">“%1$s” will be removed from the camera.</string>
+    <string name="motion_title">Motion alerts</string>
+    <string name="motion_hint">Turn on to log motion detected by the camera while the app is open.</string>
+    <string name="motion_waiting">Listening for motion…</string>
+    <string name="motion_unsupported">This camera does not report events.</string>
+    <string name="motion_at">Motion at %1$s</string>
+    <string name="motion_clear">Clear list</string>
+
+    <!-- Patrol -->
+    <string name="patrol_title">Patrol</string>
+    <string name="patrol_intro">The camera visits the selected saved positions one after another and stays at each one for the chosen time.</string>
+    <string name="patrol_dwell">Time at each position</string>
+    <string name="patrol_stops">Positions to visit</string>
+    <string name="patrol_no_presets">Save positions on the Camera tab first.</string>
+    <string name="patrol_start">Start patrol</string>
+    <string name="patrol_stop">Stop patrol</string>
+    <string name="patrol_now_at">Patrolling — now at: %1$s</string>
+    <string name="patrol_failing">Camera not answering — retrying…</string>
+    <string name="patrol_gave_up">Patrol stopped: the camera has been unreachable for too long.</string>
+    <string name="patrol_battery_note">Patrol keeps running in the background with a notification and keeps the phone awake, which uses battery. Keep the phone on charge for long patrols.</string>
+    <string name="patrol_channel">Patrol</string>
+    <string name="patrol_notification_title">AURA CAM patrol is running</string>
+    <string name="patrol_notification_text">Moving the camera between saved positions</string>
+
+    <!-- Setup -->
+    <string name="setup_title">Connect to a camera</string>
+    <string name="discover_title">Find cameras</string>
+    <string name="discover_hint">Searches your Wi-Fi network for ONVIF cameras. Your phone must be on the same network as the camera.</string>
+    <string name="discover_button">Search network</string>
+    <string name="discovering">Searching…</string>
+    <string name="discover_none">No camera answered. You can still type its address below.</string>
+    <string name="connect_title">Camera login</string>
+    <string name="host_label">Camera address</string>
+    <string name="host_hint">For example 192.168.1.50 — a port is optional</string>
+    <string name="username">ONVIF username</string>
+    <string name="password">ONVIF password</string>
+    <string name="remember_password">Remember password</string>
+    <string name="remember_hint">Stored encrypted on this phone only</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Connecting…</string>
+    <string name="private_only_note">For your safety only private addresses are accepted (192.168.x.x, 10.x.x.x, 172.16–31.x.x, and VPN addresses such as Tailscale 100.64–127.x.x). To watch from outside your home, use a VPN to your home network.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="language">Language</string>
+    <string name="language_fa">فارسی</string>
+    <string name="language_en">English</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_text">The app talks only to your camera. No data is sent anywhere else and there are no analytics.</string>
+    <string name="forget_credentials">Forget saved password</string>
+    <string name="connection_title">Current connection</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="about_title">About</string>
+    <string name="about_text">AURA CAM %1$s\nONVIF camera control: live view, pan/tilt/zoom, saved positions, motion alerts and patrol.</string>
+
+    <!-- Messages -->
+    <string name="msg_connected">Connected to %1$s</string>
+    <string name="msg_preset_saved">Position “%1$s” saved</string>
+    <string name="msg_credentials_forgotten">Saved password removed</string>
+    <string name="err_host_required">Enter the camera address first.</string>
+    <string name="err_credentials_required">Enter the camera’s ONVIF username and password.</string>
+    <string name="err_invalid_address">That address does not look right. Use something like 192.168.1.50 or 192.168.1.50:8899.</string>
+    <string name="err_public_address">For safety, only private-network addresses are allowed.</string>
+    <string name="err_auth">The camera rejected the username or password. Use the ONVIF account created in the camera’s own app or web page.</string>
+    <string name="err_network">Could not reach the camera (%1$s). Check that the phone and camera are on the same network.</string>
+    <string name="err_unsupported">The camera does not support this feature.</string>
+    <string name="err_not_connected">Not connected to a camera.</string>
+    <string name="err_no_profile">The camera offered no video stream.</string>
+    <string name="err_protocol">Unexpected answer from the camera: %1$s</string>
+    <string name="err_patrol_need_presets">Select at least one saved position for the patrol.</string>
+</resources>
