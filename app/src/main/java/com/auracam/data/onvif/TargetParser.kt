@@ -15,7 +15,7 @@ import java.net.URISyntaxException
  */
 internal object TargetParser {
     private const val SERVICE_PATH = "/onvif/device_service"
-    private val COMMON_PORTS = listOf(80, 8080, 2020, 8000, 8899, 8999)
+    private val COMMON_PORTS = listOf(80, 6688, 8080, 2020, 8000, 8899, 8999, 5000)
     private val hostPort = Regex("^([A-Za-z0-9][A-Za-z0-9.\\-]*)(?::(\\d{1,5}))?$")
 
     fun candidates(raw: String): List<String> {

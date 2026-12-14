@@ -101,4 +101,40 @@
     <string name="err_no_profile">The camera offered no video stream.</string>
     <string name="err_protocol">Unexpected answer from the camera: %1$s</string>
     <string name="err_patrol_need_presets">Select at least one saved position for the patrol.</string>
+
+    <!-- Patrol plan -->
+    <string name="patrol_templates">Quick plans</string>
+    <string name="tpl_quarter">Turn 90° every 30 min</string>
+    <string name="tpl_tour">Visit saved positions (15 min each)</string>
+    <string name="patrol_steps_title">Patrol plan</string>
+    <string name="patrol_clear">Clear</string>
+    <string name="patrol_plan_empty">The plan is empty. Choose a quick plan or add steps below.</string>
+    <string name="patrol_loop_note">The steps run in order and the plan repeats until you stop the patrol.</string>
+    <string name="patrol_add_title">Add a step</string>
+    <string name="add_preset">Saved position</string>
+    <string name="add_rotate">Turn…</string>
+    <string name="add_home">Home</string>
+    <string name="patrol_pick_preset">Choose a position</string>
+    <string name="step_rotate_right">Turn right %1$d°</string>
+    <string name="step_rotate_left">Turn left %1$d°</string>
+    <string name="step_home">Home position</string>
+    <string name="step_stay">Then stay %1$s</string>
+    <string name="rotate_title">Turn the camera</string>
+    <string name="rotate_degrees">Degrees (1–360)</string>
+    <string name="rotate_left">Left</string>
+    <string name="rotate_right">Right</string>
+    <string name="rotate_add">Add</string>
+    <string name="calib_title">Turning speed (for “turn” steps)</string>
+    <string name="calib_text">Turn steps are timed, so the app needs to know how fast your camera turns. Now: about %1$.1f° per second. Tap the test, measure how many degrees the camera turned in 5 seconds, and enter it below.</string>
+    <string name="calib_test">Test turn (5 s)</string>
+    <string name="calib_testing">Turning…</string>
+    <string name="calib_observed">Degrees it turned</string>
+    <string name="calib_apply">Apply</string>
+    <string name="err_patrol_need_steps">Add at least one step to the patrol plan.</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Connection log</string>
+    <string name="diag_hint">If connecting fails, copy this log and send it to get help. It never contains passwords.</string>
+    <string name="diag_copy">Copy log</string>
+    <string name="diag_copied">Log copied</string>
 </resources>

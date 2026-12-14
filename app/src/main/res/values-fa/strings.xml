@@ -94,4 +94,38 @@
     <string name="err_no_profile">دوربین هیچ تصویری ارائه نکرد.</string>
     <string name="err_protocol">پاسخ غیرمنتظره از دوربین: %1$s</string>
     <string name="err_patrol_need_presets">حداقل یک موقعیت ذخیره‌شده برای گشت انتخاب کنید.</string>
+
+    <string name="patrol_templates">برنامه‌های آماده</string>
+    <string name="tpl_quarter">هر ۳۰ دقیقه ۹۰ درجه بچرخ</string>
+    <string name="tpl_tour">دیدن موقعیت‌های ذخیره‌شده (هرکدام ۱۵ دقیقه)</string>
+    <string name="patrol_steps_title">برنامهٔ گشت</string>
+    <string name="patrol_clear">پاک کردن</string>
+    <string name="patrol_plan_empty">برنامه خالی است. یک برنامهٔ آماده انتخاب کنید یا پایین‌تر مرحله اضافه کنید.</string>
+    <string name="patrol_loop_note">مرحله‌ها به ترتیب اجرا می‌شوند و برنامه تا وقتی گشت را متوقف نکنید تکرار می‌شود.</string>
+    <string name="patrol_add_title">افزودن مرحله</string>
+    <string name="add_preset">موقعیت ذخیره‌شده</string>
+    <string name="add_rotate">چرخش…</string>
+    <string name="add_home">خانه</string>
+    <string name="patrol_pick_preset">یک موقعیت انتخاب کنید</string>
+    <string name="step_rotate_right">چرخش %1$d° به راست</string>
+    <string name="step_rotate_left">چرخش %1$d° به چپ</string>
+    <string name="step_home">موقعیت خانه</string>
+    <string name="step_stay">سپس %1$s بماند</string>
+    <string name="rotate_title">چرخاندن دوربین</string>
+    <string name="rotate_degrees">درجه (۱ تا ۳۶۰)</string>
+    <string name="rotate_left">چپ</string>
+    <string name="rotate_right">راست</string>
+    <string name="rotate_add">افزودن</string>
+    <string name="calib_title">سرعت چرخش (برای مرحله‌های «چرخش»)</string>
+    <string name="calib_text">مرحله‌های چرخش زمان‌بندی‌شده‌اند، پس برنامه باید بداند دوربین شما با چه سرعتی می‌چرخد. اکنون: حدود %1$.1f° در ثانیه. دکمهٔ آزمایش را بزنید، ببینید دوربین در ۵ ثانیه چند درجه چرخید و همان را پایین وارد کنید.</string>
+    <string name="calib_test">آزمایش چرخش (۵ ثانیه)</string>
+    <string name="calib_testing">در حال چرخش…</string>
+    <string name="calib_observed">درجه‌ای که چرخید</string>
+    <string name="calib_apply">اعمال</string>
+    <string name="err_patrol_need_steps">حداقل یک مرحله به برنامهٔ گشت اضافه کنید.</string>
+
+    <string name="diag_title">گزارش اتصال</string>
+    <string name="diag_hint">اگر اتصال برقرار نشد، این گزارش را کپی کنید و برای رفع مشکل بفرستید. هرگز شامل رمز عبور نیست.</string>
+    <string name="diag_copy">کپی گزارش</string>
+    <string name="diag_copied">گزارش کپی شد</string>
 </resources>

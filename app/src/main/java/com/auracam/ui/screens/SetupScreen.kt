@@ -126,10 +126,37 @@ fun SetupScreen(vm: AuraViewModel, state: UiState) {
             }
         }
 
+        DiagnosticsPanel(vm)
+
         Text(
             stringResource(R.string.private_only_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+@Composable
+private fun DiagnosticsPanel(vm: AuraViewModel) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var text by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    Panel(title = stringResource(R.string.diag_title)) {
+        Text(
+            stringResource(R.string.diag_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (text.isNotEmpty()) {
+            Text(text, style = MaterialTheme.typography.bodySmall)
+        }
+        androidx.compose.material3.OutlinedButton(
+            onClick = {
+                text = vm.diagnosticsText()
+                val cm = context.getSystemService(android.content.ClipboardManager::class.java)
+                cm?.setPrimaryClip(android.content.ClipData.newPlainText("AuraCam log", text))
+                android.widget.Toast.makeText(context, context.getString(R.string.diag_copied), android.widget.Toast.LENGTH_SHORT).show()
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(stringResource(R.string.diag_copy)) }
     }
 }

@@ -6,6 +6,7 @@ import com.auracam.domain.camera.CameraSession
 import com.auracam.domain.camera.DiscoveredCamera
 import com.auracam.domain.camera.PtzPreset
 import com.auracam.patrol.PatrolRunner
+import com.auracam.patrol.PatrolStep
 
 sealed interface UiText {
     data class Res(@StringRes val id: Int, val args: List<Any> = emptyList()) : UiText
@@ -33,7 +34,8 @@ data class UiState(
     val presets: List<PtzPreset> = emptyList(),
     val motionMonitoring: Boolean = false,
     val motionMarkers: List<String> = emptyList(),
-    val dwellMinutes: Int = 15,
-    val patrolSelection: Set<String> = emptySet(),
+    val patrolSteps: List<PatrolStep> = emptyList(),
+    val degreesPerSecond: Float = 10f,
+    val calibrating: Boolean = false,
     val patrol: PatrolRunner.State = PatrolRunner.State(),
 )

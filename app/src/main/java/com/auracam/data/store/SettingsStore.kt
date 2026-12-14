@@ -23,13 +23,15 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_REMEMBER, false)
         set(value) = prefs.edit().putBoolean(KEY_REMEMBER, value).apply()
 
-    var dwellMinutes: Int
-        get() = prefs.getInt(KEY_DWELL, 15)
-        set(value) = prefs.edit().putInt(KEY_DWELL, value).apply()
+    /** Encoded patrol steps (see PatrolStep.encodeAll). */
+    var patrolSteps: String
+        get() = prefs.getString(KEY_PATROL_STEPS, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_PATROL_STEPS, value).apply()
 
-    var patrolPresetTokens: Set<String>
-        get() = prefs.getStringSet(KEY_PATROL_TOKENS, emptySet())?.toSet() ?: emptySet()
-        set(value) = prefs.edit().putStringSet(KEY_PATROL_TOKENS, value.toSet()).apply()
+    /** Measured turning speed of the camera at the patrol rotation speed, in degrees per second. */
+    var degreesPerSecond: Float
+        get() = prefs.getFloat(KEY_DPS, DEFAULT_DEGREES_PER_SECOND)
+        set(value) = prefs.edit().putFloat(KEY_DPS, value).apply()
 
     fun savedPassword(): String? {
         if (!rememberPassword) return null
@@ -51,14 +53,15 @@ class SettingsStore(context: Context) {
 
     companion object {
         const val DEFAULT_LANGUAGE = "fa"
+        const val DEFAULT_DEGREES_PER_SECOND = 10f
         private const val NAME = "aura_settings"
         private const val KEY_LANGUAGE = "language"
         private const val KEY_HOST = "host"
         private const val KEY_USER = "username"
         private const val KEY_REMEMBER = "remember_password"
         private const val KEY_PASSWORD = "password_encrypted"
-        private const val KEY_DWELL = "dwell_minutes"
-        private const val KEY_PATROL_TOKENS = "patrol_preset_tokens"
+        private const val KEY_PATROL_STEPS = "patrol_steps"
+        private const val KEY_DPS = "degrees_per_second"
 
         private fun open(context: Context): SharedPreferences =
             context.applicationContext.getSharedPreferences(NAME, Context.MODE_PRIVATE)

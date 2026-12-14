@@ -92,4 +92,7 @@ interface CameraAdapter {
     fun motionEvents(): Flow<MotionEvent>
 
     suspend fun disconnect()
+
+    /** Human-readable log of the last connection attempt (no passwords). For support/debugging. */
+    fun diagnostics(): String
 }

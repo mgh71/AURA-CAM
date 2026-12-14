@@ -10,3 +10,9 @@
 - Password remembered only on request, encrypted with Android Keystore.
 - Strings moved to resources; Persian/English; edge-to-edge; adaptive icon; R8 enabled.
 - Build: AGP 9.5, Gradle 9.6 wrapper, Kotlin 2.4, Compose BOM 2026.08, Media3 1.11.1, compileSdk 37, targetSdk 36; unit tests + CI.
+
+## 1.1.0
+- Flexible patrol: editable step list (saved position / timed turn by N degrees / home), per-step dwell time, quick plans (90 degrees every 30 min, tour of saved positions), turning-speed calibration.
+- ONVIF port 6688 (used by CareCam-family cameras) and 5000 added to the probe list.
+- Connection log with a Copy button on the Setup screen, for troubleshooting.
+- CI: gradlew is made executable before running.

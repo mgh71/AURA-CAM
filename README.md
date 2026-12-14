@@ -46,3 +46,12 @@ ui              Compose screens, ViewModel, drawn icon set, RTSP player
 ## Not verified on a real camera
 The protocol layer follows the ONVIF specs and is unit-tested against spec test vectors, but it has
 not been run against physical hardware. If a camera misbehaves, send the error text shown by the app.
+
+## Remote access (mobile data, no local network)
+The app only talks to private addresses. To reach the camera from mobile data, put the phone and a device on the camera's home network into the same personal VPN (Tailscale, or ZeroTier / WireGuard) and enter that device's VPN address or a subnet route to the camera. Addresses in 100.64.0.0/10 are accepted. Availability of each VPN service in your country is not verified.
+
+## What this app does not do
+- It cannot use the CareCam Pro cloud or its QR pairing (proprietary protocol). Pair the camera with CareCam Pro first; this app then controls it through ONVIF on the local/VPN network.
+- Recording to the camera SD card and person tracking are camera-firmware features, configured in CareCam Pro.
+- The patrol runs on the phone, so keep it powered and the VPN on.
+- Not compiled or tested against a real camera by the author.

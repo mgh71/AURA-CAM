@@ -53,6 +53,13 @@ class OnvifCameraAdapter(context: Context) : CameraAdapter {
     )
 
     @Volatile private var link: Link? = null
+    private val diag = StringBuffer()
+
+    private fun note(message: String) {
+        diag.append(message).append('\n')
+    }
+
+    override fun diagnostics(): String = diag.toString().ifBlank { "No connection attempt yet." }
 
     override val session: CameraSession? get() = link?.session
 
@@ -93,8 +100,12 @@ class OnvifCameraAdapter(context: Context) : CameraAdapter {
                     throw CameraException("Username and password are required", Kind.MissingCredentials)
                 }
                 disconnectLocked()
+                diag.setLength(0)
+                note("AURA CAM connection log")
+                note("Android API ${android.os.Build.VERSION.SDK_INT}, device ${android.os.Build.MODEL}")
 
                 val candidates = TargetParser.candidates(target)
+                note("Candidates: ${candidates.size} (first: ${candidates.first()})")
                 val host = URI(candidates.first()).host
                 val address = try {
                     InetAddress.getByName(host)
@@ -105,6 +116,7 @@ class OnvifCameraAdapter(context: Context) : CameraAdapter {
                     throw CameraException("Refusing to connect to a public address: $host", Kind.PublicAddress)
                 }
                 binder.bindFor(address)
+                note("Address $host resolved to ${address.hostAddress}")
 
                 soap.username = username
                 soap.password = password
@@ -112,11 +124,14 @@ class OnvifCameraAdapter(context: Context) : CameraAdapter {
 
                 try {
                     val deviceUrl = findDeviceService(candidates)
+                    note("Device service: $deviceUrl")
                     val services = api.discoverServices(deviceUrl)
+                    note("Services: media=${services.media} ptz=${services.ptz} events=${services.events}")
                     val mediaUrl = services.media ?: throw CameraException("No media service", Kind.Unsupported)
                     val profiles = api.getProfiles(mediaUrl)
                     if (profiles.isEmpty()) throw CameraException("The camera returned no video profile", Kind.NoProfile)
 
+                    note("Profiles: " + profiles.joinToString { "${it.token}:${it.width}x${it.height}:${it.encoding}:ptz=${it.hasPtz}" })
                     val chosen = ProfilePicker.pickDefault(profiles)
                     val streamUri = resolveStreamUri(mediaUrl, chosen.token, deviceUrl)
                     val name = try {
@@ -136,14 +151,17 @@ class OnvifCameraAdapter(context: Context) : CameraAdapter {
                         canReceiveEvents = services.events != null,
                     )
                     link = Link(deviceUrl, mediaUrl, services.ptz, services.events, ptzToken, session, username, password)
+                    note("OK. Stream: ${session.streamUri}")
                     session
                 } catch (e: CancellationException) {
                     resetState()
                     throw e
                 } catch (e: CameraException) {
+                    note("FAILED (${e.kind}): ${e.message}")
                     resetState()
                     throw e
                 } catch (e: Exception) {
+                    note("FAILED (unexpected ${e.javaClass.simpleName}): ${e.message}")
                     resetState()
                     throw CameraException(e.message ?: e.javaClass.simpleName, Kind.Other, e)
                 }
@@ -156,8 +174,10 @@ class OnvifCameraAdapter(context: Context) : CameraAdapter {
         for (url in candidates) {
             try {
                 api.syncClock(url)
+                note("  $url -> reachable")
                 return url
             } catch (e: CameraException) {
+                note("  $url -> ${e.kind}: ${e.message}")
                 if (e.kind == Kind.Auth) return url
                 lastError = e
             }

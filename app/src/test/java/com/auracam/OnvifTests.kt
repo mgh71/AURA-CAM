@@ -95,7 +95,8 @@ class OnvifTests {
 
     @Test
     fun targetParserHandlesBareIpPortAndUrl() {
-        assertEquals(6, TargetParser.candidates("192.168.1.50").size)
+        assertEquals(8, TargetParser.candidates("192.168.1.50").size)
+        assertTrue(TargetParser.candidates("192.168.1.50").contains("http://192.168.1.50:6688/onvif/device_service"))
         assertEquals(listOf("http://192.168.1.50:8899/onvif/device_service"), TargetParser.candidates("192.168.1.50:8899"))
         assertEquals(
             listOf("http://10.0.0.5:2020/onvif/device_service"),
@@ -140,5 +141,32 @@ class OnvifTests {
         val list = OnvifParsers.parseNotifications(XmlUtil.parse(xml))
         assertEquals(1, list.size)
         assertTrue(list[0].isMotionActive)
+    }
+
+    @Test
+    fun patrolStepsRoundTrip() {
+        val steps = listOf(
+            com.auracam.patrol.PatrolStep(com.auracam.patrol.PatrolStep.Kind.Preset, presetToken = "t|1", label = "Door|A", dwellMinutes = 15),
+            com.auracam.patrol.PatrolStep(com.auracam.patrol.PatrolStep.Kind.Rotate, degrees = -45, dwellMinutes = 30),
+            com.auracam.patrol.PatrolStep(com.auracam.patrol.PatrolStep.Kind.Home, dwellMinutes = 5),
+        )
+        val decoded = com.auracam.patrol.PatrolStep.decodeAll(com.auracam.patrol.PatrolStep.encodeAll(steps))
+        assertEquals(3, decoded.size)
+        assertEquals("t/1", decoded[0].presetToken)
+        assertEquals(-45, decoded[1].degrees)
+        assertEquals(5, decoded[2].dwellMinutes)
+    }
+
+    @Test
+    fun quarterTurnTemplateIsFullCircle() {
+        val steps = com.auracam.patrol.PatrolStep.quarterTurns(30)
+        assertEquals(4, steps.size)
+        assertEquals(360, steps.sumOf { it.degrees })
+        assertTrue(steps.all { it.dwellMinutes == 30 })
+    }
+
+    @Test
+    fun badPatrolLinesAreIgnored() {
+        assertEquals(0, com.auracam.patrol.PatrolStep.decodeAll("X|1\nR|abc|5\nP|only").size)
     }
 }

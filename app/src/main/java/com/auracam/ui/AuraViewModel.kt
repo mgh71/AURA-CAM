@@ -8,7 +8,10 @@ import com.auracam.R
 import com.auracam.domain.camera.CameraException
 import com.auracam.domain.camera.CameraException.Kind
 import com.auracam.domain.camera.PtzVelocity
+import com.auracam.patrol.PatrolRunner
 import com.auracam.patrol.PatrolService
+import com.auracam.patrol.PatrolStep
+import com.auracam.domain.camera.PtzPreset
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -29,6 +32,8 @@ import kotlin.math.abs
 class AuraViewModel(application: Application) : AndroidViewModel(application) {
     private val container = (application as AuraApplication).container
     private val camera = container.camera
+
+    fun diagnosticsText(): String = camera.diagnostics()
     private val settings = container.settings
     private val patrol = container.patrol
 
@@ -77,8 +82,8 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
             username = settings.username,
             password = if (remember) settings.savedPassword().orEmpty() else "",
             rememberPassword = remember,
-            dwellMinutes = settings.dwellMinutes,
-            patrolSelection = settings.patrolPresetTokens,
+            patrolSteps = PatrolStep.decodeAll(settings.patrolSteps),
+            degreesPerSecond = settings.degreesPerSecond,
             patrol = patrol.state.value,
         )
     }
@@ -252,8 +257,7 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deletePreset(token: String) = launchCamera {
         camera.removePreset(token)
-        settings.patrolPresetTokens = settings.patrolPresetTokens - token
-        _state.update { it.copy(patrolSelection = it.patrolSelection - token) }
+        setSteps(_state.value.patrolSteps.filterNot { it.kind == PatrolStep.Kind.Preset && it.presetToken == token })
         refreshPresetsNow()
     }
 
@@ -263,13 +267,7 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
 
     private suspend fun refreshPresetsNow() {
         val presets = camera.presets()
-        _state.update { s ->
-            val known = presets.map { it.token }.toSet()
-            val kept = s.patrolSelection.intersect(known)
-            // First use: patrol through everything until the user chooses otherwise.
-            val selection = if (kept.isEmpty()) known else kept
-            s.copy(presets = presets, patrolSelection = selection)
-        }
+        _state.update { it.copy(presets = presets) }
     }
 
     private fun launchCamera(block: suspend () -> Unit) {
@@ -317,17 +315,80 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
 
     // ---- Patrol ---------------------------------------------------------------------------
 
-    fun setDwellMinutes(minutes: Int) {
-        settings.dwellMinutes = minutes
-        _state.update { it.copy(dwellMinutes = minutes) }
+    private fun setSteps(steps: List<PatrolStep>) {
+        settings.patrolSteps = PatrolStep.encodeAll(steps)
+        _state.update { it.copy(patrolSteps = steps) }
     }
 
-    fun togglePatrolPreset(token: String) {
-        _state.update { s ->
-            val next = if (token in s.patrolSelection) s.patrolSelection - token else s.patrolSelection + token
-            settings.patrolPresetTokens = next
-            s.copy(patrolSelection = next)
+    fun addPresetStep(preset: PtzPreset) =
+        setSteps(_state.value.patrolSteps + PatrolStep(PatrolStep.Kind.Preset, presetToken = preset.token, label = preset.name))
+
+    fun addRotateStep(degrees: Int) =
+        setSteps(_state.value.patrolSteps + PatrolStep(PatrolStep.Kind.Rotate, degrees = degrees.coerceIn(-360, 360)))
+
+    fun addHomeStep() = setSteps(_state.value.patrolSteps + PatrolStep(PatrolStep.Kind.Home))
+
+    fun removeStep(index: Int) {
+        val steps = _state.value.patrolSteps
+        if (index in steps.indices) setSteps(steps.filterIndexed { i, _ -> i != index })
+    }
+
+    fun moveStep(index: Int, delta: Int) {
+        val steps = _state.value.patrolSteps.toMutableList()
+        val target = index + delta
+        if (index !in steps.indices || target !in steps.indices) return
+        val item = steps.removeAt(index)
+        steps.add(target, item)
+        setSteps(steps)
+    }
+
+    fun setStepDwell(index: Int, minutes: Int) {
+        val steps = _state.value.patrolSteps
+        if (index !in steps.indices) return
+        val clamped = minutes.coerceIn(PatrolStep.MIN_DWELL, PatrolStep.MAX_DWELL)
+        setSteps(steps.mapIndexed { i, s -> if (i == index) s.copy(dwellMinutes = clamped) else s })
+    }
+
+    /** Ready-made plan: turn 90 degrees every [dwellMinutes] minutes (four steps = one full circle). */
+    fun applyQuarterTurnTemplate(dwellMinutes: Int) = setSteps(PatrolStep.quarterTurns(dwellMinutes))
+
+    fun applyPresetTourTemplate(dwellMinutes: Int) = setSteps(
+        _state.value.presets.map {
+            PatrolStep(PatrolStep.Kind.Preset, presetToken = it.token, label = it.name, dwellMinutes = dwellMinutes)
+        },
+    )
+
+    fun clearSteps() = setSteps(emptyList())
+
+    /** Pans for [CALIBRATION_SECONDS] so the user can measure how far the camera turned. */
+    fun testRotation() {
+        if (_state.value.calibrating) return
+        _state.update { it.copy(calibrating = true) }
+        viewModelScope.launch {
+            try {
+                camera.move(PtzVelocity(PatrolRunner.ROTATE_SPEED, 0f))
+                delay(CALIBRATION_SECONDS * 1000L)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: CameraException) {
+                report(e, force = true)
+            } finally {
+                try {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { stopWithRetry() }
+                } catch (e: Exception) {
+                    // best effort
+                }
+                _state.update { it.copy(calibrating = false) }
+            }
         }
+    }
+
+    /** The user measured that the test rotation turned the camera by [degrees]. */
+    fun applyCalibration(degrees: Float) {
+        if (degrees <= 0f || degrees > 720f) return
+        val dps = degrees / CALIBRATION_SECONDS
+        settings.degreesPerSecond = dps
+        _state.update { it.copy(degreesPerSecond = dps) }
     }
 
     fun togglePatrol() {
@@ -337,9 +398,8 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         if (s.session == null) return message(R.string.err_not_connected)
-        val stops = s.presets.filter { it.token in s.patrolSelection }
-        if (stops.isEmpty()) return message(R.string.err_patrol_need_presets)
-        patrol.start(stops, s.dwellMinutes * 60)
+        if (s.patrolSteps.isEmpty()) return message(R.string.err_patrol_need_steps)
+        patrol.start(s.patrolSteps, s.degreesPerSecond)
         PatrolService.start(getApplication())
     }
 
@@ -378,5 +438,6 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val MAX_MARKERS = 20
+        const val CALIBRATION_SECONDS = 5
     }
 }
