@@ -17,8 +17,8 @@ android {
         minSdk = 26
         // Stay on 36: from targetSdk 37 Android requires the runtime "local network" permission.
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.1.0"
+        versionCode = 12
+        versionName = "1.1.1"
     }
 
     signingConfigs {
